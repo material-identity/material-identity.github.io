@@ -5,6 +5,10 @@ if (heroSupportingCopy) {
   heroSupportingCopy.textContent = 'Material Identity provides open industry base schemas that translate established industry standards into a common, machine-readable language — while allowing organizations to define their own requirements.';
 }
 
+const schemasHeading = document.querySelector('#schemas');
+const schemasHeadingText = schemasHeading && [...schemasHeading.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+if (schemasHeadingText) schemasHeadingText.textContent = 'Open schemas for real industries.';
+
 const howHeading = document.querySelector('#how');
 const howIntro = howHeading?.nextElementSibling;
 const schemaLayers = howIntro?.nextElementSibling;
