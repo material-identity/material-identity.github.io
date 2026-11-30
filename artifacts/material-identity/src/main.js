@@ -101,7 +101,7 @@ if (applicationsBox) {
 
     const schemasLink = document.createElement('p');
     schemasLink.className = 'mb-0 text-[14px]';
-    schemasLink.innerHTML = 'Explore the <a href="#schemas">schemas</a>.';
+    schemasLink.innerHTML = 'For verifiable material data, explore the <a href="https://digitalmaterialpassport.com/" target="_blank" rel="noopener noreferrer">Digital Material Passport</a>.';
 
     section.append(heading, description, applicationGrid, divider, disclaimer, schemasLink);
     applicationsBox.replaceWith(section);
