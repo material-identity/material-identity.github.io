@@ -9,6 +9,11 @@ const schemasHeading = document.querySelector('#schemas');
 const schemasHeadingText = schemasHeading && [...schemasHeading.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
 if (schemasHeadingText) schemasHeadingText.textContent = 'Open schemas for real industries.';
 
+const schemasIntro = document.querySelector('#schemas + p');
+if (schemasIntro) {
+  schemasIntro.textContent = 'Explore our documented, versioned industry base schemas. Each provides a harmonized foundation for material declarations and the creation of individual derived schemas.';
+}
+
 const howHeading = document.querySelector('#how');
 const howIntro = howHeading?.nextElementSibling;
 const schemaLayers = howIntro?.nextElementSibling;
