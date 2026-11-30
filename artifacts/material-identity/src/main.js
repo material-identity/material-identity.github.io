@@ -5,10 +5,36 @@ if (heroSupportingCopy) {
   heroSupportingCopy.textContent = 'Material Identity provides open industry base schemas that translate established industry standards into a common, machine-readable language — while allowing organizations to define their own requirements.';
 }
 
-const standardsOwnershipCopy = [...document.querySelectorAll('main p')].find(
-  (paragraph) => paragraph.textContent?.trim() === 'Existing industry standards keep their identity and ownership.',
-);
-if (standardsOwnershipCopy) {
+const howHeading = document.querySelector('#how');
+const howIntro = howHeading?.nextElementSibling;
+const schemaLayers = howIntro?.nextElementSibling;
+const standardsOwnershipCopy = schemaLayers?.nextElementSibling;
+if (howHeading && howIntro instanceof HTMLParagraphElement && schemaLayers && standardsOwnershipCopy instanceof HTMLParagraphElement) {
+  const headingText = [...howHeading.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+  if (headingText) headingText.textContent = 'Built on industry standards. Open to individual requirements.';
+
+  howIntro.textContent = 'Material Identity is an open-source, vendor-neutral project. We bring established industry standards, material expertise and technology together to create harmonized, machine-readable JSON schemas.';
+
+  schemaLayers.innerHTML = `
+    <div class="box-row flex gap-3 p-4">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="mt-1 flex-none" style="color:var(--fg-muted)" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13"></path><path d="M3 18a3 3 0 0 1 3-3h2a4 4 0 0 1 4 4 4 4 0 0 1 4-4h2a3 3 0 0 1 3 3"></path></svg>
+      <div><div class="text-[14px] font-semibold">Industry Standard</div><div class="text-[14px]" style="color:var(--fg-muted)">Defines the normative requirements.</div></div>
+    </div>
+    <div class="box-row flex gap-3 p-4">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="mt-1 flex-none" style="color:var(--fg-muted)" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="m10 13-2 2 2 2"></path><path d="m14 13 2 2-2 2"></path></svg>
+      <div><div class="text-[14px] font-semibold">Industry Base Schema</div><div class="text-[14px]" style="color:var(--fg-muted)">Translates these requirements into a harmonized, machine-readable data structure.</div></div>
+    </div>
+    <div class="box-row flex gap-3 p-4">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="mt-1 flex-none" style="color:var(--fg-muted)" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></svg>
+      <div><div class="text-[14px] font-semibold">Derived Schema</div><div class="text-[14px]" style="color:var(--fg-muted)">Allows individual extensions and additional requirements while preserving the applicable normative requirements.</div></div>
+    </div>`;
+
+  const availabilityCopy = document.createElement('p');
+  availabilityCopy.className = 'text-[14px]';
+  availabilityCopy.style.color = 'var(--fg-muted)';
+  availabilityCopy.textContent = 'Industry Base Schemas are open and publicly available. Derived Schemas can be public, licensed or strictly confidential.';
+  schemaLayers.after(availabilityCopy);
+
   standardsOwnershipCopy.textContent = 'Existing industry standards retain their identity and ownership. Organizations retain control over their proprietary knowledge.';
 }
 
