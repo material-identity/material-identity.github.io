@@ -73,8 +73,37 @@ if (applicationsBox) {
     heading.append(document.createTextNode(headingCopy.textContent.trim()));
 
     description.className = '';
-    disclaimer.classList.remove('mb-0');
-    section.append(heading, description, disclaimer);
+    description.textContent = 'Material Identity provides shared data definitions, independent of software platforms and technologies. They enable different applications to work with material data consistently, without repeatedly translating or interpreting it.';
+
+    const applicationTypes = [
+      ['ERP & Enterprise Systems', '<path d="M4 5c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2Z"></path><path d="M4 5v14c0 1.1 3.6 2 8 2s8-.9 8-2V5"></path><path d="M4 12c0 1.1 3.6 2 8 2s8-.9 8-2"></path>'],
+      ['Quality Management', '<rect x="5" y="4" width="14" height="18" rx="2"></rect><path d="M9 4.5V3h6v1.5"></path><path d="m9 13 2 2 4-4"></path>'],
+      ['Supplier Declarations', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="m9 15 2 2 4-4"></path>'],
+      ['Compliance & Due Diligence', '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path>'],
+      ['Validation & Conformity', '<circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path>'],
+      ['Industrial Platforms', '<circle cx="12" cy="5" r="2"></circle><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle><path d="M12 7v4M6 16v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"></path>'],
+    ];
+    const applicationGrid = document.createElement('div');
+    applicationGrid.className = 'grid grid-cols-1 gap-3 sm:grid-cols-3';
+    applicationGrid.innerHTML = applicationTypes.map(([label, icon]) => `
+      <div class="box flex min-h-[78px] flex-col items-center justify-center gap-2 p-3 text-center text-[14px] font-semibold">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--fg-muted)" aria-hidden="true">${icon}</svg>
+        <span>${label}</span>
+      </div>`).join('');
+
+    const divider = document.createElement('div');
+    divider.className = 'my-5 border-t';
+    divider.setAttribute('aria-hidden', 'true');
+
+    disclaimer.className = 'text-[14px]';
+    disclaimer.style.color = 'var(--fg-muted)';
+    disclaimer.textContent = 'A schema defines how data is structured and understood. It does not establish who issued the data, whether it has been altered or whether the declared information is accurate.';
+
+    const schemasLink = document.createElement('p');
+    schemasLink.className = 'mb-0 text-[14px]';
+    schemasLink.innerHTML = 'Explore the <a href="#schemas">schemas</a>.';
+
+    section.append(heading, description, applicationGrid, divider, disclaimer, schemasLink);
     applicationsBox.replaceWith(section);
   }
 }
