@@ -5,6 +5,13 @@ if (heroSupportingCopy) {
   heroSupportingCopy.textContent = 'Material Identity provides open industry base schemas that translate established industry standards into a common, machine-readable language — while allowing organizations to define their own requirements.';
 }
 
+const standardsOwnershipCopy = [...document.querySelectorAll('main p')].find(
+  (paragraph) => paragraph.textContent?.trim() === 'Existing industry standards keep their identity and ownership.',
+);
+if (standardsOwnershipCopy) {
+  standardsOwnershipCopy.textContent = 'Existing industry standards retain their identity and ownership. Organizations retain control over their proprietary knowledge.';
+}
+
 const ICONS = {
   system: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-monitor\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line></svg>",
   light: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sun\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg>",
