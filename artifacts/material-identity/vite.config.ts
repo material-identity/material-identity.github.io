@@ -15,6 +15,8 @@ const PAGES = [
   'metals/index.html',
   'chemicals/index.html',
   'forestry/index.html',
+  'about/index.html',
+  'contact/index.html',
   'imprint/index.html',
   'privacy_policy/index.html',
   'terms_conditions/index.html',

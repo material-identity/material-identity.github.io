@@ -1,0 +1,34 @@
+# Material Identity
+
+> Material Identity is an open-source, vendor-neutral project publishing JSON schemas for material declarations. Maintained by S1SEVEN GmbH.
+
+Material Identity brings established industry standards, material expertise and technology together to create harmonized, machine-interpretable JSON schemas. Standards keep their identity and ownership. A schema does not prove the accuracy of a declaration.
+
+## Schema documentation and source
+
+- [Metals · EN 10168](https://materialidentity.org/metals/): Steel inspection documents, v0.5.0; CC BY 4.0.
+- [EN 10168 JSON schemas on GitHub](https://github.com/material-identity/schemas/tree/main/schemas/EN10168): Schema files, examples and translations.
+- [Chemicals & Plastics · Certificate of Analysis](https://materialidentity.org/chemicals/): Certificates of analysis, v1.1.0; Apache-2.0.
+- [Certificate of Analysis JSON schemas on GitHub](https://github.com/material-identity/schemas/tree/main/schemas/CoA): Schema files, examples and translations.
+- [Forestry & Timber](https://materialidentity.org/forestry/): ForestrySource v1.1.0 and ForestryOutput v1.0.0; CC BY 4.0.
+- [ForestrySource JSON schemas on GitHub](https://github.com/material-identity/schemas/tree/main/schemas/ForestrySource): Origin at harvest.
+- [ForestryOutput JSON schemas on GitHub](https://github.com/material-identity/schemas/tree/main/schemas/ForestryOutput): Supply chain transactions.
+
+## Project and contact
+
+- [About Material Identity](https://materialidentity.org/about/): Project, community, maintainer and licences.
+- [Contact](https://materialidentity.org/contact/): Maintainer address, email and contribution guidance.
+- [GitHub issues](https://github.com/material-identity/schemas/issues): Propose a schema, share expertise or report issues.
+- [Imprint](https://materialidentity.org/imprint/): Legal notice and maintainer details.
+- [Sitemap](https://materialidentity.org/sitemap.xml): Site page index.
+
+## When to use
+
+DRAFT — task-oriented guidance based on the schema documentation:
+
+- Validating EN 10168 steel inspection certificates: use the Metals schema for the standard's five groups of numbered fields.
+- Structuring certificates of analysis for chemicals/plastics: use the Certificate of Analysis schema for parties, batch data, analysis properties, methods and values.
+- EUDR/Lacey Act timber origin data: use ForestrySource for origin at harvest and ForestryOutput for each supply chain transaction.
+- Building interoperable material data exchange: use shared definitions for material declarations rather than independently interpreting property names.
+
+DRAFT — how to use: obtain the versioned JSON Schema files from the relevant GitHub folder above, structure the declaration according to that schema, and validate the declaration against it with a JSON Schema validator. The central repository includes validation tools and valid and invalid test fixtures. Validation checks structure and constraints, not the truth of declared information or regulatory compliance.
